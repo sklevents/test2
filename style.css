@@ -1,0 +1,136 @@
+/* GENERAL BODY */
+body{
+  margin:0;
+  background:black;
+  font-family:Georgia,serif;
+  color:white;
+  overflow:hidden;
+}
+
+/* FILM OVERLAY */
+.filmOverlay{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity:0.08;
+  pointer-events:none;
+  mix-blend-mode:overlay;
+}
+
+/* FRAME */
+.frame{
+  width:90vw;
+  height:85vh;
+  border:2px solid #666;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin:auto;
+  overflow:hidden;
+}
+
+/* CAMERA UI */
+.rec{position:absolute;top:10px;left:10px;color:red;font-weight:bold;font-size:12px;}
+.dot{width:10px;height:10px;background:red;border-radius:50%;display:inline-block;margin-right:5px;animation:blink 1s infinite;}
+.battery{position:absolute;top:10px;right:10px;font-size:12px;}
+.timer{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:12px;opacity:.9;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* TITLE + SUBTITLE */
+h1{
+  font-size:10vw;
+  color:#FFD700;
+  text-shadow:0 0 6px rgba(255,215,0,0.5);
+}
+.subtitle{
+  font-size:4vw;
+  color:#FFEA85;
+  text-shadow:0 0 4px rgba(255,235,130,0.4);
+  margin-top:5px;
+}
+
+/* ARROW */
+.arrow{
+  position:absolute;
+  bottom:15px;
+  right:15px;
+  font-size:12vw;
+  color:#FFD700;
+  cursor:pointer;
+  text-shadow:0 0 6px rgba(255,215,0,0.5);
+  transition:transform 0.3s;
+}
+.arrow:hover{transform:scale(1.2);}
+
+/* INVITE */
+.invite{
+  font-size:5vw;
+  color:#FFD700;
+  opacity:0;
+  transform:translateY(40px) scale(.95);
+  filter:blur(2px);
+  transition:opacity 1.5s, transform 1.5s, filter 1.5s;
+  text-shadow:0 0 6px rgba(255,215,0,0.5);
+}
+.invite h2{font-size:8vw;}
+
+/* SPARKLES */
+.sparkles span{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:radial-gradient(circle,#fff,#FFD700);
+  border-radius:50%;
+  box-shadow:0 0 12px gold;
+  animation:sparkle 5s linear infinite;
+}
+@keyframes sparkle{
+  0%{opacity:0}
+  50%{opacity:1}
+  100%{opacity:0;transform:translateY(-40px)}
+}
+
+/* FLASH + SHUTTER */
+#flash{
+  position:fixed;width:100%;height:100%;background:white;opacity:0;pointer-events:none;
+}
+.flashActive{animation:flash .6s;}
+@keyframes flash{
+  0%{opacity:0;}
+  30%{opacity:1;}
+  60%{opacity:1;}
+  100%{opacity:0;}
+}
+
+#lensShutter{position:fixed;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none;}
+.blade{position:absolute;width:120%;height:120%;background:black;clip-path:polygon(50% 50%,100% 0%,100% 100%);transform-origin:center;transform:rotate(0deg) scale(0);transition:transform .4s ease;}
+.b1{--r:0deg} .b2{--r:60deg} .b3{--r:120deg} .b4{--r:180deg} .b5{--r:240deg} .b6{--r:300deg;}
+.shutterClose .blade{transform:rotate(var(--r)) scale(1);}
+
+/* LIGHT BEAM ON PAGE2 */
+.spotlight{
+  position:absolute;
+  top:-50%;
+  left:50%;
+  width:80vw;
+  height:100vh;
+  transform:translateX(-50%) rotate(0deg);
+  background:linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0));
+  filter:blur(8px);
+  animation:beamMove 3s infinite alternate;
+  pointer-events:none;
+}
+@keyframes beamMove{0%{transform:translateX(-50%) rotate(-2deg)}100%{transform:translateX(-50%) rotate(2deg)}}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+  h1{font-size:12vw;}
+  .subtitle{font-size:4vw;}
+  .arrow{font-size:14vw;bottom:10px;right:10px;}
+  .invite{font-size:6vw;}
+  .invite h2{font-size:8vw;}
+}
